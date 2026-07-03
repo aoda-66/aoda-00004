@@ -1,9 +1,15 @@
+import { Metadata } from "next";
 import Hero from "@/components/Hero";
 import ServiceCard from "@/components/ServiceCard";
 import Feature from "@/components/Feature";
 import Testimonial from "@/components/Testimonial";
 import Link from "next/link";
 import { Heart, Shield, Clock, Camera, PawPrint, Sparkles } from "lucide-react";
+
+export const metadata: Metadata = {
+  title: "首页 - 星愿宠物善终",
+  description: "专业的宠物善后服务平台，让爱宠的告别充满尊严与温暖",
+};
 
 const services = [
   {

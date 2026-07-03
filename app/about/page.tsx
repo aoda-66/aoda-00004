@@ -1,5 +1,11 @@
+import { Metadata } from "next";
 import Image from "next/image";
 import { Heart, Shield, Clock, Camera, Users, Award, Phone } from "lucide-react";
+
+export const metadata: Metadata = {
+  title: "关于我们 - 星愿宠物善终",
+  description: "了解星愿宠物善终的故事和专业团队",
+};
 
 const teamMembers = [
   {

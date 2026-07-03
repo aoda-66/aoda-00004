@@ -1,6 +1,12 @@
+import { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
 import { ArrowRight, Heart, Shield, Clock, Camera } from "lucide-react";
+
+export const metadata: Metadata = {
+  title: "服务项目 - 星愿宠物善终",
+  description: "专业的宠物善后服务：火化、骨灰寄存、骨灰钻石、纪念相册等",
+};
 
 const services = [
   {

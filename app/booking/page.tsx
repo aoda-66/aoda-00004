@@ -30,6 +30,7 @@ export default function BookingPage() {
     notes: "",
   });
   const [isSubmitted, setIsSubmitted] = useState(false);
+  const [errors, setErrors] = useState<Record<string, string>>({});
 
   const handleServiceToggle = (serviceId: string) => {
     setFormData((prev) => ({
@@ -49,8 +50,29 @@ export default function BookingPage() {
     setIsSubmitted(true);
   };
 
+  const validateStep = () => {
+    const newErrors: Record<string, string> = {};
+    if (step === 1) {
+      if (!formData.petName.trim()) newErrors.petName = "请输入爱宠名字";
+      if (!formData.petType) newErrors.petType = "请选择宠物类型";
+    } else if (step === 2) {
+      if (formData.services.length === 0) newErrors.services = "请至少选择一项服务";
+    } else if (step === 3) {
+      if (!formData.bookingDate) newErrors.bookingDate = "请选择预约日期";
+      if (!formData.bookingTime) newErrors.bookingTime = "请选择预约时间";
+    } else if (step === 4) {
+      if (!formData.ownerName.trim()) newErrors.ownerName = "请输入联系人姓名";
+      if (!formData.ownerPhone.trim()) newErrors.ownerPhone = "请输入联系电话";
+    }
+    setErrors(newErrors);
+    return Object.keys(newErrors).length === 0;
+  };
+
   const nextStep = () => {
-    if (step < 4) setStep(step + 1);
+    if (validateStep() && step < 4) {
+      setStep(step + 1);
+      setErrors({});
+    }
   };
 
   const prevStep = () => {
@@ -157,9 +179,14 @@ export default function BookingPage() {
                     required
                     value={formData.petName}
                     onChange={(e) => handleInputChange("petName", e.target.value)}
-                    className="w-full px-4 py-3 border border-gray-200 rounded-xl focus:ring-2 focus:ring-primary-500 focus:border-transparent transition-all"
+                    className={`w-full px-4 py-3 border rounded-xl focus:ring-2 focus:ring-primary-500 focus:border-transparent transition-all ${
+                      errors.petName ? "border-red-500" : "border-gray-200"
+                    }`}
                     placeholder="请输入爱宠的名字"
                   />
+                  {errors.petName && (
+                    <p className="text-red-500 text-sm mt-1">{errors.petName}</p>
+                  )}
                 </div>
                 <div>
                   <label className="block text-sm font-medium text-gray-700 mb-2">
@@ -169,7 +196,9 @@ export default function BookingPage() {
                     required
                     value={formData.petType}
                     onChange={(e) => handleInputChange("petType", e.target.value)}
-                    className="w-full px-4 py-3 border border-gray-200 rounded-xl focus:ring-2 focus:ring-primary-500 focus:border-transparent transition-all bg-white"
+                    className={`w-full px-4 py-3 border rounded-xl focus:ring-2 focus:ring-primary-500 focus:border-transparent transition-all bg-white ${
+                      errors.petType ? "border-red-500" : "border-gray-200"
+                    }`}
                   >
                     <option value="">请选择宠物类型</option>
                     {petTypes.map((type) => (
@@ -178,6 +207,9 @@ export default function BookingPage() {
                       </option>
                     ))}
                   </select>
+                  {errors.petType && (
+                    <p className="text-red-500 text-sm mt-1">{errors.petType}</p>
+                  )}
                 </div>
                 <div>
                   <label className="block text-sm font-medium text-gray-700 mb-2">
@@ -281,8 +313,13 @@ export default function BookingPage() {
                     required
                     value={formData.bookingDate}
                     onChange={(e) => handleInputChange("bookingDate", e.target.value)}
-                    className="w-full px-4 py-3 border border-gray-200 rounded-xl focus:ring-2 focus:ring-primary-500 focus:border-transparent transition-all"
+                    className={`w-full px-4 py-3 border rounded-xl focus:ring-2 focus:ring-primary-500 focus:border-transparent transition-all ${
+                      errors.bookingDate ? "border-red-500" : "border-gray-200"
+                    }`}
                   />
+                  {errors.bookingDate && (
+                    <p className="text-red-500 text-sm mt-1">{errors.bookingDate}</p>
+                  )}
                 </div>
                 <div>
                   <label className="block text-sm font-medium text-gray-700 mb-2">
@@ -292,7 +329,9 @@ export default function BookingPage() {
                     required
                     value={formData.bookingTime}
                     onChange={(e) => handleInputChange("bookingTime", e.target.value)}
-                    className="w-full px-4 py-3 border border-gray-200 rounded-xl focus:ring-2 focus:ring-primary-500 focus:border-transparent transition-all bg-white"
+                    className={`w-full px-4 py-3 border rounded-xl focus:ring-2 focus:ring-primary-500 focus:border-transparent transition-all bg-white ${
+                      errors.bookingTime ? "border-red-500" : "border-gray-200"
+                    }`}
                   >
                     <option value="">请选择时间</option>
                     <option value="09:00">09:00</option>
@@ -304,6 +343,9 @@ export default function BookingPage() {
                     <option value="17:00">17:00</option>
                     <option value="18:00">18:00</option>
                   </select>
+                  {errors.bookingTime && (
+                    <p className="text-red-500 text-sm mt-1">{errors.bookingTime}</p>
+                  )}
                 </div>
                 <div className="md:col-span-2">
                   <label className="block text-sm font-medium text-gray-700 mb-2">
@@ -337,9 +379,14 @@ export default function BookingPage() {
                     required
                     value={formData.ownerName}
                     onChange={(e) => handleInputChange("ownerName", e.target.value)}
-                    className="w-full px-4 py-3 border border-gray-200 rounded-xl focus:ring-2 focus:ring-primary-500 focus:border-transparent transition-all"
+                    className={`w-full px-4 py-3 border rounded-xl focus:ring-2 focus:ring-primary-500 focus:border-transparent transition-all ${
+                      errors.ownerName ? "border-red-500" : "border-gray-200"
+                    }`}
                     placeholder="请输入您的姓名"
                   />
+                  {errors.ownerName && (
+                    <p className="text-red-500 text-sm mt-1">{errors.ownerName}</p>
+                  )}
                 </div>
                 <div>
                   <label className="block text-sm font-medium text-gray-700 mb-2">
@@ -350,9 +397,14 @@ export default function BookingPage() {
                     required
                     value={formData.ownerPhone}
                     onChange={(e) => handleInputChange("ownerPhone", e.target.value)}
-                    className="w-full px-4 py-3 border border-gray-200 rounded-xl focus:ring-2 focus:ring-primary-500 focus:border-transparent transition-all"
+                    className={`w-full px-4 py-3 border rounded-xl focus:ring-2 focus:ring-primary-500 focus:border-transparent transition-all ${
+                      errors.ownerPhone ? "border-red-500" : "border-gray-200"
+                    }`}
                     placeholder="请输入您的手机号"
                   />
+                  {errors.ownerPhone && (
+                    <p className="text-red-500 text-sm mt-1">{errors.ownerPhone}</p>
+                  )}
                 </div>
                 <div>
                   <label className="block text-sm font-medium text-gray-700 mb-2">
